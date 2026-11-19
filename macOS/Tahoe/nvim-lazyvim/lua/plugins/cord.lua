@@ -7,7 +7,7 @@ return {
             require("cord").setup {
                 enabled = true,
                 log_level = vim.log.levels.OFF,
-                editor = { client = "neovim", tooltip = "Neovim" },
+                editor = { client = "neovim", tooltip = "Neovim", icon = "https://i.imgur.com/fLOsZfC.png" },
                 display = { theme = "default", flavor = "dark", view = "full" },
                 timestamp = { enabled = true },
                 idle = { enabled = true, timeout = 300000, details = "Idling", tooltip = "💤" },
@@ -16,6 +16,13 @@ return {
                     viewing   = function(opts) return "Viewing " .. opts.filename end,
                     editing   = function(opts) return "Editing " .. opts.filename end,
                     dashboard = "Home",
+                },
+                hooks = {
+                    post_activity = function(opts, activity)
+                        if activity.assets then
+                            activity.assets.small_image = "https://i.imgur.com/fLOsZfC.png"
+                        end
+                    end,
                 },
                 buttons = nil,
             }
