@@ -9,7 +9,7 @@ return { {
         require("cord").setup {
         enabled = true,
         log_level = vim.log.levels.OFF,
-        editor = { client = "neovim", tooltip = "Neovim", icon = "https://i.imgur.com/fLOsZfC.png" },
+        editor = { client = "neovim", tooltip = "Neovim", icon = "https://i.imgur.com/J45hRun.png" },
         display = { theme = "default", flavor = "dark", view = "full" },
         timestamp = { enabled = true },
         idle = { enabled = true, timeout = 300000, details = "Idling", tooltip = "💤" },
@@ -22,7 +22,7 @@ return { {
         hooks = {
             post_activity = function(opts, activity)
                 if activity.assets then
-                    activity.assets.small_image = "https://i.imgur.com/fLOsZfC.png"
+                    activity.assets.small_image = "https://i.imgur.com/J45hRun.png"
                 end
             end,
         },
