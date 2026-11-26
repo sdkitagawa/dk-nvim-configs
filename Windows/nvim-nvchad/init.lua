@@ -1,3 +1,9 @@
+-- NNPM Discord Rich Presence: expose the current buffer over local RPC.
+local nnpm_pipe = ("\\\\.\\pipe\\nnpm-nvim-%d"):format(vim.fn.getpid())
+if not vim.tbl_contains(vim.fn.serverlist(), nnpm_pipe) then
+  pcall(vim.fn.serverstart, nnpm_pipe)
+end
+
 vim.g.base46_cache = vim.fn.stdpath "data" .. "/base46/"
 vim.g.mapleader = " "
 
