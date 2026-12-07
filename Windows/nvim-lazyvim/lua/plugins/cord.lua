@@ -4,7 +4,7 @@
 return { {
     "vyfor/cord.nvim",
     lazy = false,
-    build = ":Cord update",
+    build = ":Cord update", -- set this "build = false" if :Cord update is broken
     config = function()
         require("cord").setup {
         enabled = true,
